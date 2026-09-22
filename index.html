@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polityka prywatności — Faktury na Dysk</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+        color: #1e293b;
+        background: #f8fafc;
+        line-height: 1.5;
+      }
+      main {
+        width: min(42rem, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 64px;
+      }
+      h1 { font-size: 1.8rem; letter-spacing: -0.03em; margin: 0 0 8px; }
+      h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+      .fill {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Obowiązuje od 22 września 2026 r.</p>
+      <h1>Polityka prywatności rozszerzenia Faktury na Dysk</h1>
+      <p>
+        Rozszerzenie Chrome „Faktury na Dysk” zapisuje wybraną przez użytkownika treść otwartej wiadomości Gmail
+        oraz jej załączniki do wskazanego katalogu na Google Drive tego samego użytkownika.
+      </p>
+
+      <div class="fill">
+        <p>Wydawca: KFP Energia Sp. z o.o.</p>
+        <p>Adres: ul. Bohaterów II Armii Wojska Polskiego 14f, 59-900 Zgorzelec</p>
+        <p>Kontakt w sprawie danych: hubksiegowy@gmail.com</p>
+      </div>
+
+      <h2>Czego rozszerzenie nie robi</h2>
+      <p>
+        Nie ma własnego serwera. Nie wysyła poczty, załączników ani zrzutów ekranu do wydawcy. Nie sprzedaje danych,
+        nie wyświetla reklam i nie profiluje użytkownika. Nie czyta skrzynki w tle. Sięga tylko do tej wiadomości,
+        którą użytkownik sam otworzył i dla której kliknął zapis.
+      </p>
+
+      <h2>Jakie dane są używane</h2>
+      <ul>
+        <li>Adres i nazwa nadawcy otwartej wiadomości, temat, data, odbiorcy oraz treść, jeśli użytkownik zaznaczy HTML albo tekst.</li>
+        <li>Nazwy i zawartość załączników tej wiadomości. Załączniki są zapisywane zawsze, gdy użytkownik wybierze zapis.</li>
+        <li>Zrzut widocznej części karty Gmaila, tylko gdy użytkownik zaznaczy „Zrzut ekranu” i zatwierdzi zgodę Chrome.</li>
+        <li>Wybrany katalog na Dysku oraz zapamiętane przypisanie nadawcy do katalogu.</li>
+        <li>Token logowania Google, przechowywany lokalnie w przeglądarce, żeby wywołać Gmail API i Google Drive API.</li>
+      </ul>
+
+      <h2>Dokąd trafiają dane</h2>
+      <p>
+        Na konto Google użytkownika, który jest zalogowany w rozszerzeniu. Wywołania idą wyłącznie do
+        <code>gmail.googleapis.com</code>, <code>www.googleapis.com</code> i <code>accounts.google.com</code>.
+        Pliki powstają w katalogu Dysku wskazanym przez użytkownika. Podkatalog miesiąca w formacie RRRR-MM jest
+        tworzony tylko wtedy, gdy użytkownik wybierze zapis do miesiąca.
+      </p>
+      <p>
+        Lokalnie, w pamięci rozszerzenia na tym komputerze, zostają: identyfikator klienta OAuth, token logowania
+        oraz lista przypisań adres nadawcy → katalog na Dysku. Po wylogowaniu w opcjach rozszerzenia token jest
+        usuwany. Przypisania katalogów użytkownik może usuwać pojedynczo w opcjach.
+      </p>
+
+      <h2>Po co te dane</h2>
+      <p>
+        Wyłącznie po to, żeby zapisać wskazaną wiadomość we właściwym katalogu klienta. Uprawnienie do wszystkich
+        stron, o które Chrome pyta przy zrzucie, nie służy do przeglądania innych witryn. Chrome wymaga go do
+        wykonania zrzutu widocznej karty. Rozszerzenie prosi o nie dopiero w momencie zaznaczenia zrzutu.
+      </p>
+
+      <h2>Podstawa i czas</h2>
+      <p>
+        Dane są przetwarzane, bo użytkownik sam uruchamia zapis i loguje się do własnego konta Google. Wydawca nie
+        gromadzi kopii wiadomości. To, jak długo pliki leżą na Dysku, zależy od użytkownika i ustawień jego konta
+        Google. Token w przeglądarce wygasa albo znika po wylogowaniu.
+      </p>
+
+      <h2>Uprawnienia Chrome</h2>
+      <ul>
+        <li><code>identity</code> — logowanie kontem Google.</li>
+        <li><code>storage</code> — ustawienia, token i przypisania katalogów na tym komputerze.</li>
+        <li><code>https://mail.google.com/*</code> — przycisk zapisu na stronie Gmaila.</li>
+        <li><code>https://www.googleapis.com/*</code> — odczyt jednej wiadomości i zapis plików na Dysku.</li>
+        <li><code>https://accounts.google.com/*</code> — ekran logowania Google.</li>
+        <li>Opcjonalne <code>&lt;all_urls&gt;</code> — wyłącznie zrzut widocznej karty, po osobnej zgodzie.</li>
+      </ul>
+      <p>Zakresy konta Google to odczyt Gmaila (<code>gmail.readonly</code>) oraz dostęp do Dysku (<code>drive</code>).</p>
+
+      <h2>Prawa osoby</h2>
+      <p>
+        Dostęp do plików, ich usunięcie i eksport realizuje samo konto Google użytkownika na Dysku. Przypisania
+        nadawców usuwa się w opcjach rozszerzenia. W sprawie działania rozszerzenia napisz na adres podany na górze
+        tej strony. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.
+      </p>
+
+      <h2>Zmiany</h2>
+      <p>
+        Gdy zmieni się sposób obsługi danych, ta strona zostanie zaktualizowana, a data na górze — przesunięta.
+      </p>
+    </main>
+  </body>
+</html>
