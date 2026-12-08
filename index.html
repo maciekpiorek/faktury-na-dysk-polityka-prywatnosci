@@ -30,7 +30,7 @@
   </head>
   <body>
     <main>
-      <p>Obowiązuje od 22 września 2026 r.</p>
+      <p>Obowiązuje od 8 grudnia 2026 r.</p>
       <h1>Polityka prywatności rozszerzenia Faktury na Dysk</h1>
       <p>
         Rozszerzenie Chrome „Faktury na Dysk” zapisuje wybraną przez użytkownika treść otwartej wiadomości Gmail
@@ -72,6 +72,12 @@
         usuwany. Przypisania katalogów użytkownik może usuwać pojedynczo w opcjach.
       </p>
 
+      <h2>Synchronizacja ustawień i historia zapisów</h2>
+      <p>Od wersji 1.6.0 rozszerzenie zapisuje lokalnie historię: identyfikator wiadomości Gmail, adres nadawcy, temat, datę zapisu, nazwy zapisanych plików, katalog docelowy oraz informację o zapisie częściowym. Historia pomaga rozpoznać wcześniej zapisany mail; nie potwierdza dalszego istnienia plików.</p>
+      <p>Po zalogowaniu synchronizacja jest domyślnie włączona i można ją wyłączyć w opcjach każdej przeglądarki. Co 5 minut i podczas korzystania z rozszerzenia ustawienia oraz historia są łączone przez pliki JSON „Faktury-na-Dysk-sync-…” w głównym katalogu własnego Dysku Google użytkownika. Każda przeglądarka ma własny plik. Synchronizowane są przypisania nadawców, zestawy słów klientów, wybrany katalog wyszukiwania, preferowany miesiąc, historia i znaczniki usuniętych przypisań. Pliki zawierają też adres zalogowanego konta, losowy identyfikator przeglądarki i daty zmian. Zmiany tego samego nadawcy rozstrzyga nowsza wersja.</p>
+      <p>Tokeny logowania i ustawienia OAuth nie są synchronizowane. Treści wiadomości ani zawartość załączników nie są umieszczane w plikach synchronizacji. Dane nie trafiają do wydawcy ani do innego konta Google. Ręczna kopia ustawień, dostępna w opcjach, również jest zapisywana na własnym Dysku.</p>
+      <p>Wyłączenie synchronizacji nie usuwa już zapisanych danych. Aby usunąć wszystkie kopie historii i ustawień, wyłącz synchronizację w każdej przeglądarce, usuń pliki synchronizacji i kopie z Dysku oraz lokalne dane rozszerzenia we wszystkich przeglądarkach. Dane pozostają do czasu ich usunięcia przez użytkownika.</p>
+
       <h2>Po co te dane</h2>
       <p>
         Wyłącznie po to, żeby zapisać wskazaną wiadomość we właściwym katalogu klienta. Uprawnienie do wszystkich
@@ -88,6 +94,8 @@
 
       <h2>Uprawnienia Chrome</h2>
       <ul>
+        <li><code>alarms</code> — okresowa synchronizacja ustawień i historii z własnym Dyskiem Google.</li>
+        <li><code>https://gmail.googleapis.com/*</code> — odczyt wybranej wiadomości, załączników i adresu zalogowanego konta dla poprawnej synchronizacji.</li>
         <li><code>identity</code> — logowanie kontem Google.</li>
         <li><code>storage</code> — ustawienia, token i przypisania katalogów na tym komputerze.</li>
         <li><code>https://mail.google.com/*</code> — przycisk zapisu na stronie Gmaila.</li>
